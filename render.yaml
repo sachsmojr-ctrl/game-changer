@@ -1,0 +1,33 @@
+# Render blueprint for Game Changer: a Will Sachs Production
+#
+# Deploy: push this repo to GitHub, then in Render choose
+#   New  ->  Blueprint  ->  pick the repo.
+#
+# The disk below is what keeps accounts, leagues, and saved mocks between
+# deploys. Render does NOT allow disks on the free instance type — on `free`
+# the database is wiped every restart. Keep `starter` for anything real.
+services:
+  - type: web
+    name: game-changer
+    runtime: python
+    plan: starter                 # `free` works but loses all data on restart
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.9"
+      # Point the database at the mounted disk.
+      - key: GAME_CHANGER_DATA
+        value: /var/data
+      # Never let a stranger's first signup inherit unclaimed rows.
+      - key: GAME_CHANGER_ADOPT_ORPHANS
+        value: "0"
+      # Render terminates TLS, so session cookies can be Secure.
+      - key: GAME_CHANGER_SECURE_COOKIES
+        value: "1"
+    disk:
+      name: game-changer-data
+      mountPath: /var/data
+      sizeGB: 1

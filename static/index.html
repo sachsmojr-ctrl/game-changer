@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Changer: a Will Sachs Production</title>
+<link rel="stylesheet" href="/static/styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏈</text></svg>">
+</head>
+<body>
+
+<div id="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">🏈</span>
+      <div>
+        <div class="brand-name">Game Changer</div>
+        <div class="brand-tag">a Will Sachs Production</div>
+        <div class="brand-sub" id="brand-sub">command center</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a href="#/home"    data-nav="home"    class="nav-item"><span class="ico">🏟️</span> My Teams</a>
+      <a href="#/news"    data-nav="news"    class="nav-item"><span class="ico">📰</span> NFL Intel</a>
+      <a href="#/advice"  data-nav="advice"  class="nav-item"><span class="ico">🧠</span> Team Advice</a>
+      <a href="#/targets" data-nav="targets" class="nav-item"><span class="ico">🎯</span> Targets</a>
+      <a href="#/trade"   data-nav="trade"   class="nav-item"><span class="ico">🤝</span> Trade Review</a>
+      <a href="#/chat"    data-nav="chat"    class="nav-item"><span class="ico">💬</span> Ask Anything</a>
+      <a href="#/mock"    data-nav="mock"    class="nav-item"><span class="ico">📋</span> Mock Drafts</a>
+      <a href="#/mocks"   data-nav="mocks"   class="nav-item"><span class="ico">📁</span> Saved Mocks</a>
+      <a href="#/connect" data-nav="connect" class="nav-item"><span class="ico">🔗</span> Connect Leagues</a>
+    </nav>
+
+    <div class="sidebar-foot">
+      <button id="sync-btn" class="btn btn-primary btn-block">↻ Sync Leagues</button>
+      <a href="#/settings" data-nav="settings" class="nav-item nav-settings"><span class="ico">⚙️</span> Settings</a>
+      <div class="status-dot" id="ai-status"></div>
+      <div class="account-row" id="account-row"></div>
+    </div>
+  </aside>
+
+  <main class="main" id="main"></main>
+</div>
+
+<div id="sync-overlay" class="overlay hidden">
+  <div class="overlay-card">
+    <h3>Syncing your leagues</h3>
+    <div class="sync-log" id="sync-log"></div>
+    <button class="btn" id="sync-close" style="display:none">Close</button>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
